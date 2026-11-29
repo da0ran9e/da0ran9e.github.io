@@ -13,7 +13,7 @@ const dockItems = [
   { label: "Research", href: "#research", icon: GraduationCap },
   { label: "Work", href: "#work", icon: BriefcaseBusiness },
   { label: "Projects", href: "#projects", icon: Cpu },
-  { label: "Apps", href: "#apps", icon: PanelsTopLeft },
+  { label: "Playground", href: "#apps", icon: PanelsTopLeft },
   { label: "Contact", href: "#contact", icon: Mail },
 ];
 

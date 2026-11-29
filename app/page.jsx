@@ -3,11 +3,11 @@ import {
   ArrowUpRight,
   BookOpenText,
   Layers3,
+  Lock,
   Mail,
   RadioTower,
 } from "lucide-react";
 import FloatingDock from "@/components/FloatingDock";
-import GatedAppTile from "@/components/GatedAppTile";
 import Header from "@/components/Header";
 import LogoBadge from "@/components/LogoBadge";
 import NetworkField from "@/components/NetworkField";
@@ -20,7 +20,7 @@ import {
   profile,
   projects,
   publications,
-  skills,
+  skillGroups,
 } from "@/lib/portfolio-data";
 
 function SectionIntro({ kicker, title, text }) {
@@ -63,6 +63,7 @@ export default function HomePage() {
                 <RadioTower size={16} strokeWidth={1.8} />
                 {profile.title}
               </span>
+              <p className="hero-name">{profile.name}</p>
               <h1 id="hero-title" aria-label="Network systems, IoT research, and software craft.">
                 <span className="desktop-headline" aria-hidden="true">
                   <span className="headline-line">Network systems,</span>
@@ -76,6 +77,11 @@ export default function HomePage() {
                 </span>
               </h1>
               <p>{profile.intro}</p>
+              <ul className="hero-proof" aria-label="Highlights">
+                {profile.highlights.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
               <div className="hero-actions">
                 <a className="primary-link" href="#projects">
                   View work <ArrowDown size={17} strokeWidth={2} />
@@ -97,16 +103,16 @@ export default function HomePage() {
             />
             <div className="profile-metrics" data-reveal>
               <div>
-                <span>2023</span>
-                <p>Research assistant work started at HUST</p>
-              </div>
-              <div>
                 <span>2</span>
-                <p>Academic submissions currently listed</p>
+                <p>Papers accepted at IEEE WCNC 2026 and ICCE 2026</p>
               </div>
               <div>
-                <span>22</span>
-                <p>Technical skills across networking and software</p>
+                <span>2023</span>
+                <p>Started as a research assistant at HUST</p>
+              </div>
+              <div>
+                <span>11</span>
+                <p>Live web apps, games and 3D experiments</p>
               </div>
             </div>
           </div>
@@ -116,7 +122,7 @@ export default function HomePage() {
           <SectionIntro
             kicker="Research"
             title="Education and publications"
-            text="The portfolio keeps academic context close to the research work, so readers can understand both the current path and the technical direction."
+            text="My research looks at large wireless sensor networks and UAV-assisted IoT: clustering that keeps a network alive longer, and spreading data fragments so targets are detected faster."
           />
           <div className="split-layer">
             <div className="sticky-label" data-reveal>
@@ -157,7 +163,7 @@ export default function HomePage() {
           <SectionIntro
             kicker="Experience"
             title="Work across research, game development, and software tooling"
-            text="The experience layer is structured as a compact timeline, with each role showing the organization, period, and the technical work behind it."
+            text="Research at HUST, game production at Gameloft, and desktop software at BRAVO."
           />
           <div className="experience-lane">
             {experience.map((item, index) => (
@@ -182,12 +188,19 @@ export default function HomePage() {
             title="A toolkit shaped by networks and product work"
             text="Core programming, embedded systems, networking, backend development, databases, and analysis tools."
           />
-          <div className="skills-cloud" data-reveal>
-            {skills.map((skill, index) => (
-              <span className="skill-chip" style={{ "--i": index }} key={skill.name}>
-                {skill.icon ? <i className={skill.icon} aria-hidden="true" /> : null}
-                {skill.name}
-              </span>
+          <div className="skill-groups" data-reveal>
+            {skillGroups.map((group) => (
+              <div className="skill-group" key={group.title}>
+                <h3>{group.title}</h3>
+                <div className="skills-cloud">
+                  {group.items.map((skill, index) => (
+                    <span className="skill-chip" style={{ "--i": index }} key={skill.name}>
+                      {skill.icon ? <i className={skill.icon} aria-hidden="true" /> : null}
+                      {skill.name}
+                    </span>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </section>
@@ -195,25 +208,34 @@ export default function HomePage() {
         <section id="projects" className="content-section projects-section">
           <SectionIntro
             kicker="Projects"
-            title="Selected technical projects"
-            text="A focused set of research and engineering projects connected to IoT, networking, TCP/IP, and systems-oriented software."
+            title="Selected projects"
+            text="Research prototypes and products I designed and built end to end, from sensor-network protocols to games with their own servers."
           />
           <div className="project-grid">
             {projects.map((project, index) => (
               <a
                 className="project-card"
                 data-reveal
-                style={{ "--delay": `${index * 80}ms` }}
+                style={{ "--delay": `${(index % 2) * 80}ms` }}
                 href={project.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 key={project.title}
               >
-                <ProjectVisual type={project.visual} title={project.title} />
+                {project.image ? (
+                  <figure className="project-shot">
+                    <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" />
+                    {project.note ? <figcaption>{project.note}</figcaption> : null}
+                  </figure>
+                ) : (
+                  <ProjectVisual type={project.visual} title={project.title} />
+                )}
                 <div className="project-body">
                   <div className="card-title-row">
                     <span className="project-category">{project.category}</span>
-                    <ArrowUpRight size={18} strokeWidth={1.8} />
+                    <span className="project-link">
+                      {project.linkLabel} <ArrowUpRight size={16} strokeWidth={1.8} />
+                    </span>
                   </div>
                   <h3>{project.title}</h3>
                   <p>{project.summary}</p>
@@ -226,13 +248,30 @@ export default function HomePage() {
 
         <section id="apps" className="content-section apps-section">
           <SectionIntro
-            kicker="Apps"
-            title="Interactive apps and visual experiments"
-            text="These side projects keep the portfolio connected to 3D, simulation, WebGL, map rendering, and real-time interaction."
+            kicker="Playground"
+            title="Smaller 3D and map experiments"
+            text="Side experiments with WebGL, physics, shaders and map rendering. Tiles marked with a lock are invite-only."
           />
-          <div className="apps-marquee" data-reveal>
-            {apps.map((app, index) => (
-              <GatedAppTile app={app} index={index} key={app.title} />
+          <div className="apps-grid" data-reveal>
+            {apps.map((app) => (
+              <a
+                className="app-mini"
+                href={app.href}
+                target={app.href.startsWith("http") ? "_blank" : undefined}
+                rel={app.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                key={app.title}
+              >
+                <span className="app-mini-shot">
+                  {app.image ? <img src={app.image} alt="" loading="lazy" /> : null}
+                </span>
+                <span className="app-mini-text">
+                  <strong>
+                    {app.title}
+                    {app.private ? <Lock size={12} strokeWidth={2.2} aria-label="invite-only" /> : null}
+                  </strong>
+                  <span>{app.stack}</span>
+                </span>
+              </a>
             ))}
           </div>
         </section>

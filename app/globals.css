@@ -415,10 +415,41 @@ main {
 
 .hero-copy h1 {
   max-width: 980px;
-  margin: 28px 0 22px;
-  font-size: 7.1rem;
+  margin: 10px 0 22px;
+  font-size: 5.6rem;
   line-height: 0.96;
   font-weight: 520;
+}
+
+.hero-name {
+  margin: 22px 0 0;
+  font-size: 1.7rem;
+  font-weight: 760;
+  letter-spacing: -0.01em;
+}
+
+.hero-copy .hero-name {
+  color: var(--ink);
+  font-size: 2.1rem;
+  line-height: 1.2;
+}
+
+.hero-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-proof li {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  font-size: 0.86rem;
+  font-weight: 700;
 }
 
 .headline-line {
@@ -697,11 +728,25 @@ main {
   display: grid;
 }
 
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 36px;
+  margin-top: 36px;
+}
+
+.skill-group h3 {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 820;
+  text-transform: uppercase;
+}
+
 .skills-cloud {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 36px;
 }
 
 .skill-chip {
@@ -737,6 +782,7 @@ main {
 
 .project-card {
   display: grid;
+  grid-template-rows: auto 1fr;
   min-height: 470px;
   overflow: hidden;
   color: inherit;
@@ -750,6 +796,50 @@ main {
   border-color: rgba(16, 18, 15, 0.34);
   box-shadow: 0 28px 80px var(--shadow);
   transform: translateY(-6px);
+}
+
+.project-shot {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: #15181a;
+}
+
+.project-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 400ms ease;
+}
+
+.project-card:hover .project-shot img {
+  transform: scale(1.03);
+}
+
+.project-shot figcaption {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(16, 18, 15, 0.72);
+  color: #f4f4ef;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 720;
+  white-space: nowrap;
 }
 
 .project-visual {
@@ -846,68 +936,71 @@ main {
   font-weight: 720;
 }
 
-.apps-marquee {
+.apps-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 36px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 30px;
 }
 
-.app-tile {
-  position: relative;
-  min-height: 250px;
-  padding: 22px;
-  overflow: hidden;
-  user-select: none;
+.app-mini {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  color: inherit;
   transition:
     border-color 160ms ease,
-    box-shadow 160ms ease,
     transform 160ms ease;
 }
 
-.app-tile::before {
-  position: absolute;
-  right: -36px;
-  bottom: -42px;
-  width: 120px;
-  height: 120px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  content: "";
-  background: rgba(183, 255, 74, 0.12);
-}
-
-.app-tile:hover {
+.app-mini:hover {
   border-color: rgba(16, 18, 15, 0.34);
-  transform: translateY(-4px);
+  transform: translateY(-2px);
 }
 
-.app-tile.is-armed {
-  border-color: rgba(213, 59, 57, 0.68);
-  box-shadow: 0 18px 64px rgba(213, 59, 57, 0.16);
-}
-
-.app-tile span {
+.app-mini-shot {
   display: block;
-  color: var(--accent-three);
-  font-size: 0.78rem;
-  font-weight: 850;
-  text-transform: uppercase;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 9px;
+  background: linear-gradient(135deg, rgba(16, 18, 15, 0.82), rgba(55, 60, 61, 0.7));
 }
 
-.app-tile h3 {
-  margin-top: 46px;
+.app-mini-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.app-tile p {
-  margin: 12px 0 0;
-  line-height: 1.55;
+.app-mini-text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
 }
 
-.app-tile svg {
-  position: absolute;
-  right: 18px;
-  top: 18px;
+.app-mini-text strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.92rem;
+}
+
+.app-mini-text strong svg {
+  color: var(--muted);
+}
+
+.app-mini-text > span {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.76rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .contact-section {
@@ -988,6 +1081,10 @@ main {
     grid-template-columns: auto auto;
   }
 
+  .apps-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .top-nav {
     display: none;
   }
@@ -999,7 +1096,7 @@ main {
   }
 
   .hero-copy h1 {
-    font-size: 5.2rem;
+    font-size: 4.6rem;
   }
 
   .sticky-label {
@@ -1015,7 +1112,6 @@ main {
     width: min(100% - 20px, 720px);
   }
 
-  .brand-text,
   .header-cta {
     display: none;
   }
@@ -1076,8 +1172,12 @@ main {
 
   .profile-metrics,
   .project-grid,
-  .apps-marquee {
+  .skill-groups {
     grid-template-columns: 1fr;
+  }
+
+  .apps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .profile-metrics div {
@@ -1128,27 +1228,32 @@ main {
 
 @media (max-width: 460px) {
   .hero-copy h1 {
-    font-size: 1.9rem;
-    line-height: 1.08;
+    font-size: 2.5rem;
+    line-height: 1.02;
   }
 
-  .desktop-headline {
+  .hero-copy .hero-name {
+    font-size: 1.35rem;
+  }
+
+  .hero-bg-layer {
+    opacity: 0.22;
+  }
+
+  .network-node {
     display: none;
   }
 
-  .mobile-headline {
-    display: block;
-  }
-
   .eyebrow {
-    max-width: 150px;
-    flex-wrap: wrap;
-    font-size: 0.68rem;
+    font-size: 0.72rem;
   }
 
   .hero-copy p {
-    max-width: 150px;
-    font-size: 0.82rem;
+    font-size: 0.98rem;
+  }
+
+  .hero-proof li {
+    font-size: 0.76rem;
   }
 
   .section-intro h2,
@@ -1156,17 +1261,19 @@ main {
     font-size: 2.05rem;
   }
 
+  .apps-grid {
+    grid-template-columns: 1fr;
+  }
+
   .hero-actions {
-    align-items: stretch;
-    flex-direction: column;
+    flex-direction: row;
   }
 
   .primary-link,
   .ghost-link {
-    width: fit-content;
-    min-height: 38px;
+    min-height: 40px;
     padding: 0 14px;
-    font-size: 0.86rem;
+    font-size: 0.9rem;
   }
 }
 

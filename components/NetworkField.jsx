@@ -1,11 +1,11 @@
 const nodes = [
-  { x: 9, y: 26, size: "s", label: "IoT" },
-  { x: 22, y: 68, size: "m", label: "WSN" },
-  { x: 36, y: 39, size: "s", label: "TCP" },
-  { x: 52, y: 20, size: "l", label: "SDN" },
-  { x: 63, y: 58, size: "s", label: "MQTT" },
-  { x: 78, y: 32, size: "m", label: "HUST" },
-  { x: 88, y: 72, size: "s", label: "SIM" },
+  { x: 64, y: 16, size: "s", label: "IoT" },
+  { x: 74, y: 82, size: "m", label: "WSN" },
+  { x: 71, y: 44, size: "s", label: "TCP" },
+  { x: 80, y: 19, size: "l", label: "SDN" },
+  { x: 65, y: 64, size: "s", label: "MQTT" },
+  { x: 91, y: 32, size: "m", label: "HUST" },
+  { x: 90, y: 70, size: "s", label: "SIM" },
 ];
 
 export default function NetworkField() {
